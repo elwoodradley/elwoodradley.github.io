@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clear Run — crossing-free trail finder</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d211f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clear Run">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{
+    --asphalt:#1d211f;
+    --chalk:#f7f5f0;
+    --sign-green:#0b6e4f;
+    --amber:#e8a800;
+    --choppy:#8a8f8c;
+    --crossing:#d84a3a;
+    --ink:#22302b;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--chalk)}
+  #map{position:fixed;inset:0}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:var(--asphalt);color:var(--chalk);
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;
+    display:flex;align-items:baseline;gap:10px;
+  }
+  header h1{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  header h1 span{color:var(--amber)}
+  header p{font-size:11px;opacity:.65}
+
+  .legend{
+    position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 54px);z-index:1000;
+    background:rgba(255,255,255,.94);border:1px solid #d8d5cd;border-radius:8px;
+    padding:8px 10px;font-size:11px;line-height:1.7;box-shadow:0 2px 8px rgba(0,0,0,.12);
+  }
+  .legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .legend .dot{width:8px;height:8px;border-radius:50%}
+
+  .scanbar{
+    position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 16px);
+    display:flex;justify-content:center;z-index:1000;pointer-events:none;
+  }
+  #scanBtn{
+    pointer-events:auto;border:none;cursor:pointer;
+    background:var(--sign-green);color:#fff;
+    font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:14px 26px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  #scanBtn:disabled{background:#6b7f78;cursor:wait}
+  #scanBtn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  #status{
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:1000;
+    background:rgba(29,33,31,.92);color:var(--chalk);font-size:12px;
+    padding:7px 14px;border-radius:6px;max-width:90vw;text-align:center;display:none;
+  }
+
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:1100;
+    background:#fff;border-radius:14px 14px 0 0;
+    box-shadow:0 -6px 24px rgba(0,0,0,.25);
+    padding:16px 18px calc(env(safe-area-inset-bottom) + 18px);
+    transform:translateY(105%);transition:transform .25s ease;
+  }
+  @media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+  .sheet.open{transform:translateY(0)}
+  .sheet .grab{width:40px;height:4px;border-radius:2px;background:#d0cdc5;margin:0 auto 12px}
+  .sheet h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--sign-green)}
+  .sheet .miles{font-size:34px;font-weight:800;line-height:1.15}
+  .sheet .miles small{font-size:14px;font-weight:600;color:#6f6b62}
+  .sheet .trailname{font-size:14px;margin-top:2px;color:#463f35}
+  .sheet .row{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .sheet button, .sheet a.btn{
+    flex:1;min-width:140px;text-align:center;text-decoration:none;
+    border:none;cursor:pointer;border-radius:8px;padding:12px 10px;
+    font-size:13px;font-weight:700;
+  }
+  #parkBtn{background:var(--asphalt);color:var(--chalk)}
+  #parkBtn:disabled{opacity:.6;cursor:wait}
+  a.btn.nav{background:var(--sign-green);color:#fff;display:none}
+  #closeSheet{position:absolute;top:10px;right:12px;background:none;border:none;font-size:20px;color:#8a857b;cursor:pointer;padding:4px 8px}
+  #parkResult{margin-top:12px;font-size:13px;line-height:1.5;color:#463f35;display:none;border-left:3px solid var(--amber);padding-left:10px}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Trail map"></div>
+
+<header>
+  <h1>Clear <span>Run</span></h1>
+  <p>Find crossing-free stretches of Ohio bike trail</p>
+</header>
+
+<div class="legend">
+  <div><i style="background:var(--sign-green)"></i>3+ mi clear</div>
+  <div><i style="background:var(--amber)"></i>1–3 mi clear</div>
+  <div><i style="background:var(--choppy)"></i>under 1 mi</div>
+  <div><i class="dot" style="background:var(--crossing)"></i>road crossing</div>
+</div>
+
+<div id="status" role="status"></div>
+
+<div class="scanbar"><button id="scanBtn">Scan this area</button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="Segment details">
+  <button id="closeSheet" aria-label="Close">✕</button>
+  <div class="grab"></div>
+  <h2>Clear run</h2>
+  <div class="miles"><span id="segMiles">0.0</span> <small>mi without a road crossing</small></div>
+  <div class="trailname" id="segName"></div>
+  <div class="row">
+    <button id="parkBtn">Find nearest parking</button>
+    <a class="btn nav" id="navLink" target="_blank" rel="noopener">Navigate to parking</a>
+  </div>
+  <div id="parkResult"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  if("serviceWorker" in navigator && location.protocol === "https:"){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+
+  var OVERPASS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter"
+  ];
+
+  var map = L.map("map", {zoomControl:false});
+  L.control.zoom({position:"bottomright"}).addTo(map);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    maxZoom: 19,
+    subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  map.setView([39.72, -84.06], 12); // Beavercreek-ish default
+
+  var segLayer = L.layerGroup().addTo(map);
+  var xingLayer = L.layerGroup().addTo(map);
+
+  var statusEl = document.getElementById("status");
+  var scanBtn = document.getElementById("scanBtn");
+  var sheet = document.getElementById("sheet");
+  var parkBtn = document.getElementById("parkBtn");
+  var navLink = document.getElementById("navLink");
+  var parkResult = document.getElementById("parkResult");
+  var currentSeg = null;
+
+  function status(msg){
+    if(!msg){ statusEl.style.display="none"; return; }
+    statusEl.textContent = msg;
+    statusEl.style.display = "block";
+  }
+
+  function haversineMi(a, b){
+    var R = 3958.8, toR = Math.PI/180;
+    var dLat = (b.lat-a.lat)*toR, dLon = (b.lon-a.lon)*toR;
+    var s = Math.sin(dLat/2)*Math.sin(dLat/2) +
+            Math.cos(a.lat*toR)*Math.cos(b.lat*toR)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2*R*Math.asin(Math.sqrt(s));
+  }
+
+  function overpass(query){
+    var i = 0;
+    function attempt(){
+      return fetch(OVERPASS[i], {
+        method:"POST",
+        body:"data="+encodeURIComponent(query),
+        headers:{"Content-Type":"application/x-www-form-urlencoded"}
+      }).then(function(r){
+        if(!r.ok) throw new Error("HTTP "+r.status);
+        return r.json();
+      }).catch(function(err){
+        i++;
+        if(i < OVERPASS.length){ return attempt(); }
+        throw err;
+      });
+    }
+    return attempt();
+  }
+
+  // ---------- scanning ----------
+
+  scanBtn.addEventListener("click", function(){
+    if(map.getZoom() < 11){
+      status("Zoom in a bit — scanning too large an area will time out.");
+      setTimeout(function(){status();}, 3500);
+      return;
+    }
+    var b = map.getBounds();
+    var bbox = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].join(",");
+    var q =
+      '[out:json][timeout:60];' +
+      '(way["highway"="cycleway"]('+bbox+');' +
+      ' way["highway"="path"]["bicycle"="designated"]('+bbox+');)->.trails;' +
+      'node(w.trails)["highway"="crossing"]->.xings;' +
+      'node(w.trails)["railway"="crossing"]->.rxings;' +
+      '.trails out geom;.xings out;.rxings out;';
+
+    scanBtn.disabled = true;
+    scanBtn.textContent = "Scanning…";
+    status("Querying OpenStreetMap…");
+
+    overpass(q).then(function(data){
+      render(data);
+    }).catch(function(err){
+      status("Overpass is busy ("+err.message+"). Wait a few seconds and try again.");
+      setTimeout(function(){status();}, 5000);
+    }).finally(function(){
+      scanBtn.disabled = false;
+      scanBtn.textContent = "Scan this area";
+    });
+  });
+
+  function render(data){
+    segLayer.clearLayers();
+    xingLayer.clearLayers();
+    closeSheet();
+
+    var ways = [], crossings = {};
+    data.elements.forEach(function(el){
+      if(el.type === "way" && el.geometry){ ways.push(el); }
+      if(el.type === "node"){ crossings[el.id] = {lat:el.lat, lon:el.lon}; }
+    });
+
+    if(!ways.length){
+      status("No dedicated bike paths found in view. Pan/zoom to a trail and rescan.");
+      setTimeout(function(){status();}, 4000);
+      return;
+    }
+
+    // Build endpoint adjacency so consecutive OSM ways stitch into one chain.
+    var endpointUse = {}; // nodeId -> [wayIdx,...]
+    ways.forEach(function(w, idx){
+      var a = w.nodes[0], z = w.nodes[w.nodes.length-1];
+      (endpointUse[a] = endpointUse[a] || []).push(idx);
+      (endpointUse[z] = endpointUse[z] || []).push(idx);
+    });
+
+    var used = {};
+    var chains = [];
+
+    function extend(chainPts, chainNodes, nodeId, nameRef){
+      // keep walking while exactly two ways meet at this endpoint
+      while(true){
+        var conn = (endpointUse[nodeId] || []).filter(function(i){ return !used[i]; });
+        if(conn.length !== 1) break;
+        var wi = conn[0], w = ways[wi];
+        used[wi] = true;
+        if(w.tags && w.tags.name && nameRef.indexOf(w.tags.name) < 0) nameRef.push(w.tags.name);
+        var nds = w.nodes.slice(), geo = w.geometry.slice();
+        if(nds[0] !== nodeId){ nds.reverse(); geo.reverse(); }
+        for(var k=1;k<nds.length;k++){
+          chainNodes.push(nds[k]);
+          chainPts.push(geo[k]);
+        }
+        nodeId = nds[nds.length-1];
+        if(chainNodes[0] === nodeId) break; // loop closed
+      }
+    }
+
+    ways.forEach(function(w, idx){
+      if(used[idx]) return;
+      used[idx] = true;
+      var names = (w.tags && w.tags.name) ? [w.tags.name] : [];
+      var nodes = w.nodes.slice();
+      var pts = w.geometry.slice();
+      extend(pts, nodes, nodes[nodes.length-1], names);
+      // extend backwards
+      nodes.reverse(); pts.reverse();
+      extend(pts, nodes, nodes[nodes.length-1], names);
+      nodes.reverse(); pts.reverse();
+      chains.push({nodes:nodes, pts:pts, name:names.join(" / ")});
+    });
+
+    // Split each chain at crossing nodes, measure, draw.
+    var drawn = 0, best = 0;
+    chains.forEach(function(ch){
+      var segStart = 0;
+      for(var i=1;i<ch.nodes.length;i++){
+        var isXing = crossings.hasOwnProperty(ch.nodes[i]);
+        var isEnd = (i === ch.nodes.length-1);
+        if(isXing || isEnd){
+          drawSegment(ch, segStart, i);
+          segStart = i;
+          drawn++;
+        }
+      }
+    });
+
+    // crossing dots
+    Object.keys(crossings).forEach(function(id){
+      var c = crossings[id];
+      L.circleMarker([c.lat, c.lon], {
+        radius:4, color:"#fff", weight:1.5, fillColor:"#d84a3a", fillOpacity:1
+      }).addTo(xingLayer);
+    });
+
+    status(drawn ? "Tap a segment for details." : "Trails found, but no crossings mapped here.");
+    setTimeout(function(){status();}, 3500);
+
+    function drawSegment(ch, a, z){
+      var mi = 0;
+      for(var i=a;i<z;i++){ mi += haversineMi(ch.pts[i], ch.pts[i+1]); }
+      var color = mi >= 3 ? "#0b6e4f" : (mi >= 1 ? "#e8a800" : "#8a8f8c");
+      var latlngs = ch.pts.slice(a, z+1).map(function(p){ return [p.lat, p.lon]; });
+      var line = L.polyline(latlngs, {color:color, weight: mi >= 1 ? 6 : 4, opacity:.9})
+        .addTo(segLayer);
+      line.on("click", function(){
+        openSheet({
+          miles: mi,
+          name: ch.name || "Unnamed trail",
+          start: ch.pts[a],
+          end: ch.pts[z]
+        });
+      });
+      if(mi > best) best = mi;
+    }
+  }
+
+  // ---------- bottom sheet + parking ----------
+
+  function openSheet(seg){
+    currentSeg = seg;
+    document.getElementById("segMiles").textContent = seg.miles.toFixed(1);
+    document.getElementById("segName").textContent = seg.name;
+    parkResult.style.display = "none";
+    parkResult.textContent = "";
+    navLink.style.display = "none";
+    parkBtn.disabled = false;
+    parkBtn.textContent = "Find nearest parking";
+    sheet.classList.add("open");
+  }
+  function closeSheet(){ sheet.classList.remove("open"); currentSeg = null; }
+  document.getElementById("closeSheet").addEventListener("click", closeSheet);
+
+  parkBtn.addEventListener("click", function(){
+    if(!currentSeg) return;
+    parkBtn.disabled = true;
+    parkBtn.textContent = "Searching…";
+    var s = currentSeg.start, e = currentSeg.end;
+    var q =
+      '[out:json][timeout:30];(' +
+      'node["amenity"="parking"](around:1200,'+s.lat+','+s.lon+');' +
+      'way["amenity"="parking"](around:1200,'+s.lat+','+s.lon+');' +
+      'node["amenity"="parking"](around:1200,'+e.lat+','+e.lon+');' +
+      'way["amenity"="parking"](around:1200,'+e.lat+','+e.lon+');' +
+      'node["highway"="trailhead"](around:1200,'+s.lat+','+s.lon+');' +
+      'node["highway"="trailhead"](around:1200,'+e.lat+','+e.lon+');' +
+      ');out center;';
+
+    overpass(q).then(function(data){
+      var lots = data.elements.map(function(el){
+        var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+        var lon = el.lon != null ? el.lon : (el.center && el.center.lon);
+        if(lat == null) return null;
+        var d = Math.min(
+          haversineMi({lat:lat,lon:lon}, s),
+          haversineMi({lat:lat,lon:lon}, e)
+        );
+        var name = (el.tags && el.tags.name) || "Parking lot";
+        var isTrailhead = (el.tags && el.tags.highway === "trailhead") ||
+                          /trailhead|trail head|station|bikeway|trail park/i.test(name);
+        return {lat:lat, lon:lon, d:d, name:name, th:isTrailhead};
+      }).filter(Boolean).sort(function(a,b){
+        // trailhead-designated lots win unless a plain lot is much closer
+        var sa = a.d - (a.th ? 0.4 : 0), sb = b.d - (b.th ? 0.4 : 0);
+        return sa - sb;
+      });
+
+      if(!lots.length){
+        parkResult.textContent = "No mapped parking within ~¾ mile of either end of this segment.";
+        parkResult.style.display = "block";
+        parkBtn.disabled = false;
+        parkBtn.textContent = "Find nearest parking";
+        return;
+      }
+      var best = lots[0];
+      L.circleMarker([best.lat, best.lon], {
+        radius:8, color:"#1d211f", weight:2, fillColor:"#e8a800", fillOpacity:1
+      }).addTo(xingLayer).bindPopup("P — " + best.name).openPopup();
+
+      navLink.href = "https://www.google.com/maps/dir/?api=1&destination=" + best.lat + "," + best.lon;
+      navLink.style.display = "block";
+
+      // reverse-geocode for a street address
+      fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat="+best.lat+"&lon="+best.lon)
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          var a = j.address || {};
+          var street = [a.house_number, a.road].filter(Boolean).join(" ");
+          var town = a.city || a.town || a.village || a.township || "";
+          var line = [street, town, a.state, a.postcode].filter(Boolean).join(", ");
+          parkResult.innerHTML = "<strong>" + best.name + "</strong>" +
+            (best.th ? ' <span style="color:#0b6e4f;font-weight:700">· trailhead</span>' : "") +
+            "<br><span style=\"font-size:16px;font-weight:700\">" + (line || "Address not mapped") + "</span>" +
+            "<br>" + best.d.toFixed(1) + " mi from segment end";
+          parkResult.style.display = "block";
+        })
+        .catch(function(){
+          parkResult.innerHTML = "<strong>" + best.name + "</strong> — " +
+            best.d.toFixed(1) + " mi from segment end";
+          parkResult.style.display = "block";
+        })
+        .finally(function(){
+          parkBtn.disabled = false;
+          parkBtn.textContent = "Find nearest parking";
+        });
+    }).catch(function(){
+      parkResult.textContent = "Parking lookup failed — Overpass is busy. Try again in a moment.";
+      parkResult.style.display = "block";
+      parkBtn.disabled = false;
+      parkBtn.textContent = "Find nearest parking";
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Clear Run",
+  "short_name": "Clear Run",
+  "description": "Find crossing-free stretches of Ohio bike trail and where to park.",
+  "start_url": "./clear-run.html",
+  "display": "standalone",
+  "background_color": "#1d211f",
+  "theme_color": "#1d211f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
