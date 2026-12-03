@@ -3,49 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — route not found</title>
+<title>404: route not found</title>
 <meta name="description" content="That page isn't on the route.">
+<meta name="theme-color" content="#0a0b0a">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<!-- absolute path: a 404 can fire from any folder depth -->
+<!-- pick the theme before anything paints -->
+<script>
+(function (d, t) {
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "stone-toad");
+  d.classList.add("js");
+})(document.documentElement);
+</script>
+<link rel="preload" href="/fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<div class="wrap">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="mast">
-    <h1 class="logo"><a href="/index.html">Stone Toad</a></h1>
-    <p class="tag">small games, made to be set down &mdash; <span class="prompt">elwood@stonetoad:~</span></p>
-    <nav class="bar" aria-label="Primary">
-      <a href="/index.html">home</a>
-      <a href="/games/index.html">games</a>
-      <a href="/devlog/index.html">devlog</a>
-      <a href="/writing/index.html">writing</a>
-      <a href="/about.html">about</a>
+  <header class="bar">
+    <a class="brand" href="/">
+      <svg class="toad" viewBox="0 0 120 84" width="26" height="18" aria-hidden="true">
+        <path class="skin" d="M4 84C4 50 26 34 60 34s56 16 56 50z"/>
+        <circle class="left" cx="33" cy="25" r="20"/><circle class="right" cx="87" cy="25" r="20"/>
+        <rect class="dark" x="22" y="20" width="22" height="8" rx="4"/><rect class="dark" x="76" y="20" width="22" height="8" rx="4"/>
+        <path class="mouth" d="M34 62q26 10 52 0"/>
+      </svg>
+      Stone Toad
+    </a>
+    <nav aria-label="Main">
+      <a href="/"><span aria-hidden="true">1</span> home</a>
+      <a href="/games/"><span aria-hidden="true">2</span> games</a>
+      <a href="/devlog/"><span aria-hidden="true">3</span> devlog</a>
+      <a href="/writing/"><span aria-hidden="true">4</span> writing</a>
+      <a href="/about.html"><span aria-hidden="true">5</span> about</a>
     </nav>
+    <div class="tray needs-js">
+      <label for="theme" class="vh">Theme</label>
+      <select id="theme">
+        <option value="stone-toad">Stone Toad</option>
+        <option value="dessau">Dessau</option>
+        <option value="weimar">Weimar</option>
+        <option value="porch">Porch Light</option>
+      </select>
+      <button id="keys" type="button" aria-label="Keyboard shortcuts">?</button>
+      <span id="clock"></span>
+    </div>
   </header>
 
-  <main>
-    <h1>404 &mdash; route not found</h1>
-    <p class="lead">There&rsquo;s no stop here. Either the page moved, or it was never
-    on the route to begin with.</p>
-    <p class="mute">cat: the requested path: No such file or directory</p>
-
-    <a class="cta" href="/index.html">
-      <span class="cta-k">get back on the route</span>
-      <span class="cta-v">&larr; Return home</span>
-    </a>
+  <main id="main" class="tiles">
+    <section class="tile hero">
+      <p class="prompt">cat: the requested path: No such file or directory</p>
+      <h1>404: route not found</h1>
+      <p class="lead">There&rsquo;s no stop here. Either the page moved, or it was never
+      on the route to begin with.</p>
+      <p><a href="/">Return home</a></p>
+      <svg class="toad" viewBox="0 0 120 84" width="120" height="84" aria-hidden="true">
+        <path class="skin" d="M4 84C4 50 26 34 60 34s56 16 56 50z"/>
+        <circle class="left" cx="33" cy="25" r="20"/><circle class="right" cx="87" cy="25" r="20"/>
+        <rect class="dark" x="22" y="20" width="22" height="8" rx="4"/><rect class="dark" x="76" y="20" width="22" height="8" rx="4"/>
+        <path class="mouth" d="M34 62q26 10 52 0"/>
+      </svg>
+    </section>
   </main>
 
   <footer class="foot">
-    <p>Stone Toad &middot; built by hand, no tracking, no ads.
-    <a href="https://github.com/elwoodradley" rel="noopener">github</a> &middot;
-    <a href="https://www.patreon.com/c/StoneToad">patreon</a> &middot;
-    <a href="https://www.tiktok.com/@stonetoaddev">tiktok</a></p>
+    <p>Built by hand. No frameworks.</p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.tiktok.com/@stonetoaddev">TikTok</a>
+      <a href="https://www.patreon.com/c/StoneToad">Patreon</a>
+      <a href="https://github.com/elwoodradley">GitHub</a>
+      <a href="mailto:hello@stonetoad.org">hello@stonetoad.org</a>
+    </nav>
   </footer>
-
-</div>
 </body>
 </html>

@@ -4,44 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devlog &mdash; Stone Toad</title>
-<meta name="description" content="Building Garbage Route in the open. Code, screw-ups, and notes on the Linux machines I build on.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<!-- favicon -->
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<!-- open graph / link previews -->
+<meta name="description" content="Building in the open. Code, screw-ups, and notes on the Linux machines I build on.">
+<meta name="theme-color" content="#0a0b0a">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://stonetoad.org/devlog/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Devlog — Stone Toad">
-<meta property="og:description" content="Building Garbage Route in the open. Code, screw-ups, and notes on the Linux machines I build on.">
-<meta property="og:image" content="https://elwoodradley.github.io/og.png">
-<meta property="og:url" content="https://elwoodradley.github.io/devlog/">
+<meta property="og:title" content="Devlog &mdash; Stone Toad">
+<meta property="og:description" content="Building in the open. Code, screw-ups, and notes on the Linux machines I build on.">
+<meta property="og:image" content="https://stonetoad.org/og.png">
+<meta property="og:url" content="https://stonetoad.org/devlog/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../style.css">
+<!-- pick the theme before anything paints -->
+<script>
+(function (d, t) {
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "stone-toad");
+  d.classList.add("js");
+})(document.documentElement);
+</script>
+<link rel="preload" href="/fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<div class="wrap">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="mast">
-    <h1 class="logo"><a href="../index.html">Stone Toad</a></h1>
-    <p class="tag">small games, made to be set down &mdash; <span class="prompt">elwood@stonetoad:~/devlog</span></p>
-    <nav class="bar" aria-label="Primary">
-      <a href="../index.html">home</a>
-      <a href="../games/index.html">games</a>
-      <a href="index.html" aria-current="page">devlog</a>
-      <a href="../writing/index.html">writing</a>
-      <a href="../about.html">about</a>
+  <header class="bar">
+    <a class="brand" href="/">
+      <svg class="toad" viewBox="0 0 120 84" width="26" height="18" aria-hidden="true">
+        <path class="skin" d="M4 84C4 50 26 34 60 34s56 16 56 50z"/>
+        <circle class="left" cx="33" cy="25" r="20"/><circle class="right" cx="87" cy="25" r="20"/>
+        <rect class="dark" x="22" y="20" width="22" height="8" rx="4"/><rect class="dark" x="76" y="20" width="22" height="8" rx="4"/>
+        <path class="mouth" d="M34 62q26 10 52 0"/>
+      </svg>
+      Stone Toad
+    </a>
+    <nav aria-label="Main">
+      <a href="/"><span aria-hidden="true">1</span> home</a>
+      <a href="/games/"><span aria-hidden="true">2</span> games</a>
+      <a href="/devlog/" aria-current="page"><span aria-hidden="true">3</span> devlog</a>
+      <a href="/writing/"><span aria-hidden="true">4</span> writing</a>
+      <a href="/about.html"><span aria-hidden="true">5</span> about</a>
     </nav>
+    <div class="tray needs-js">
+      <label for="theme" class="vh">Theme</label>
+      <select id="theme">
+        <option value="stone-toad">Stone Toad</option>
+        <option value="dessau">Dessau</option>
+        <option value="weimar">Weimar</option>
+        <option value="porch">Porch Light</option>
+      </select>
+      <button id="keys" type="button" aria-label="Keyboard shortcuts">?</button>
+      <span id="clock"></span>
+    </div>
   </header>
 
-  <main>
-    <h1>Devlog</h1>
-    <p class="lead">Building in the open. Code, screw-ups, and some nerdy notes on the
-    Linux machines I like building on. Click a day to read it.</p>
+  <main id="main" class="tiles">
+    <header class="tile w4 side">
+      <p class="prompt"><b>elwood@stonetoad</b>:~/devlog</p>
+      <h1>Devlog</h1>
+      <p class="lead">Building in the open. Code, screw-ups, and some nerdy notes on the
+      Linux machines I like building on. Click a day to read it.</p>
+      <p>Days 01 to 13 are about <a href="/games/garbage-route.html">Garbage Route</a>, which is
+      shelved for now.</p>
+    </header>
 
-    <details class="logentry">
-      <summary>Day 13 <span class="log-date">June 16, 2026</span> &mdash; dressing the road, houses in, UI locked</summary>
-      <div class="logentry-body">
+    <div class="tile w8 entries">
+      <details class="entry" id="day-13" open>
+        <summary><time datetime="2026-06-16">2026-06-16</time> <h2>Day 13: dressing the road, houses in, UI locked</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <ul>
           <li>Tracked down a stray ColorRect that was parented under the Truck and rendering as a bright bar across the scene. It moved with the truck because it was a child of it. Deleted it. The truck's actual visual is the Sprite2D underneath.</li>
@@ -64,20 +95,20 @@
         </ul>
         <h3>how it felt</h3>
         <p>Good kind of session. Most of it was the unglamorous stuff, hunting a leftover node and painting tiles, but the scene finally reads as a place instead of a truck floating on black. The composition works now. That's the payoff for the boring work.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 12 <span class="log-date">June 11, 2026</span> &mdash; art assets, the camera (again)</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-12">
+        <summary><time datetime="2026-06-11">2026-06-11</time> <h2>Day 12: art assets, the camera (again)</h2></summary>
+        <div class="body">
         <p>Tonight was about getting the art assets in. First, though, the camera broke again — it wasn't following the truck. Dropped a print statement in to see what the camera and the truck were actually doing, and it turned out they'd matched the whole time: truck at zero, camera at zero. So it was never the camera. The sprite had drifted off on its own. Pulled it back, fixed.</p>
         <p>Then I started painting the road and sidewalk in the editor. The truck's in the right lane, since that's the side a garbage truck actually works, with the sidewalk on the right where the stops will go. Coming along. Headlights next.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 11 <span class="log-date">June 6, 2026</span> &mdash; first full stop, end to end</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-11">
+        <summary><time datetime="2026-06-06">2026-06-06</time> <h2>Day 11: first full stop, end to end</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <p>Finally got one full stop built end to end. The bags stop, Stop 1, and I think it's close to final. The whole loop works now: drive up, the scene pops, investigate through the pages, then the choices come up and you pick one and it shows you what happened. Took a lot of back and forth to get there, but it actually plays now instead of just sitting in a doc. Also did a real pass on the prose for the stops, which is turning into the fun part.</p>
         <h3>what I learned</h3>
@@ -86,12 +117,12 @@
         <p>Twelve more stops to build out. The system works, so now it's mostly filling in each stop's writing and giving every one the same pass I gave the bags. Sound, the ending system, and the lighting all come later once the stops are in.</p>
         <h3>how it felt</h3>
         <p>Good. Slower than I wanted, but the kind of slow that pays off. Watching a stop I'd only ever read on a page actually run in the dark felt like the first time this thing has been a real game and not just notes. The prose is getting fun to write, which I didn't expect. Feeling more like a developer and less like someone copying a developer.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 10 <span class="log-date">June 1, 2026</span> &mdash; the third verb</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-10">
+        <summary><time datetime="2026-06-01">2026-06-01</time> <h2>Day 10: the third verb</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <ul>
           <li>Rebuilding stops with new mechanics. I have a clearer vision now of what to make the game.</li>
@@ -111,12 +142,12 @@
         </ul>
         <h3>how it felt</h3>
         <p>Felt good. What's in my mind is concrete right now, and I think this will be the fully shipped game idea. I have to remember, this is my first game. It's not going to be a masterpiece and it doesn't need to be.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 09 <span class="log-date">May 31, 2026</span> &mdash; the rule that makes the choices mean something</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-09">
+        <summary><time datetime="2026-05-31">2026-05-31</time> <h2>Day 09: the rule that makes the choices mean something</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <ul>
           <li>Finished the complete testable slice last session (6 stops, drive → investigate → log/leave → clock-out ending). This session was mostly design and writing.</li>
@@ -151,12 +182,12 @@
         </ul>
         <h3>how it felt</h3>
         <p>Long session, mostly in my head instead of in the engine, but it's the most important the design has come together so far. The game makes sense now in a way it didn't this morning. Easier to build when you know what the thing actually is.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 08 <span class="log-date">May 30, 2026</span> &mdash; lighting, sound, and what the game actually is</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-08">
+        <summary><time datetime="2026-05-30">2026-05-30</time> <h2>Day 08: lighting, sound, and what the game actually is</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <ul>
           <li>Full darkness/lighting pass: world is near-black via CanvasModulate, with a headlight glow (PointLight2D + custom radial gradient texture) on the truck, offset forward. You only see what the light touches.</li>
@@ -189,12 +220,12 @@
         </ul>
         <h3>how it felt</h3>
         <p>The biggest single leap yet. Lighting and sound together turned four dark rectangles into a place that feels real in the dark. And the design finally has a spine; I know what the game is now, not just what it looks like. Long session, real momentum.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 07 <span class="log-date">May 29, 2026</span> &mdash; bulletproofing the dialogue box</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-07">
+        <summary><time datetime="2026-05-29">2026-05-29</time> <h2>Day 07: bulletproofing the dialogue box</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <ul>
           <li>Converted the DialogueBox from fixed-position labels to a VBoxContainer; dialogue text now auto-fits and wraps at any length, and the three choices always reflow below it</li>
@@ -221,12 +252,12 @@
         </ul>
         <h3>how it felt</h3>
         <p>Short session, single focus, and exactly the kind of unglamorous fix that pays off forever. No new content on screen, but the next eleven stops just got easier to build. Beat by the end of it, but the good kind of tired, where you fixed the thing the right way instead of the fast way.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 06 <span class="log-date">May 28, 2026</span> &mdash; reusable stops, the fingernail jar</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-06">
+        <summary><time datetime="2026-05-28">2026-05-28</time> <h2>Day 06: reusable stops, the fingernail jar</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <ul>
           <li>Got the whole project running on the Void Linux ThinkPad from scratch: kitty terminal, Godot, PATH, SSH keys, repo cloned, Vulkan drivers</li>
@@ -264,12 +295,12 @@
         </ul>
         <h3>how it felt</h3>
         <p>A grind, but the good kind. Spent most of the night on setup and a refactor that doesn't show on screen, but that invisible work is exactly what lets the next twelve stops go fast. The jar was the payoff. When I drove up and read it back in-game, it landed exactly the way I wanted. That's the whole game in one stop.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 05 <span class="log-date">May 27, 2026</span> &mdash; the camera finally works</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-05">
+        <summary><time datetime="2026-05-27">2026-05-27</time> <h2>Day 05: the camera finally works</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <ul>
           <li>In-game clock: starts at 23:00 and ticks forward in real time as you drive</li>
@@ -306,12 +337,12 @@
         </ul>
         <h3>how it felt</h3>
         <p>Frustrating first half, satisfying second half. The camera working after days of fighting it was a genuine relief. The note paging through on screen was cool.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 04 <span class="log-date">May 26, 2026</span> &mdash; the choice system + the log</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-04">
+        <summary><time datetime="2026-05-26">2026-05-26</time> <h2>Day 04: the choice system + the log</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <ul>
           <li>Choice system working: Log it, Investigate, Drive off at each stop point</li>
@@ -350,12 +381,12 @@
         </ul>
         <h3>how it felt</h3>
         <p>Best session yet. Things worked. The truck-log moment, pressing I and seeing your logged entry sitting there in amber text, felt like a game. Rough as hell but real.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 03 <span class="log-date">May 25, 2026</span> &mdash; first interaction loop, amber dialogue box</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-03">
+        <summary><time datetime="2026-05-25">2026-05-25</time> <h2>Day 03: first interaction loop, amber dialogue box</h2></summary>
+        <div class="body">
         <h3>what I built</h3>
         <ul>
           <li>Rebuilt scene cleanly after yesterday's mess</li>
@@ -388,12 +419,12 @@
         </ul>
         <h3>how it felt</h3>
         <p>Felt awesome. I feel like I can actually do this. The dialogue box moment was great.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 02 <span class="log-date">May 24, 2026</span> &mdash; the camera bug begins, Patreon goes live</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-02">
+        <summary><time datetime="2026-05-24">2026-05-24</time> <h2>Day 02: the camera bug begins, Patreon goes live</h2></summary>
+        <div class="body">
         <h3>what I worked on</h3>
         <p>Spent the entire session troubleshooting a Camera2D bug in Godot. Any Camera2D node in the scene, whether parented to the Truck or to GameWorld, completely breaks vertical movement. Left and right work fine but up and down stop working entirely. Still unsolved. Posted to r/godot for help.</p>
         <p>Rebuilt the scene multiple times trying to isolate the issue. Ended up back at square one with just a working truck on a black background. No road, no stop point.</p>
@@ -423,12 +454,12 @@
         <p>Frustrating. Spent more time fighting tools than building the game. But posted the first video anyway, which felt scary and good at the same time.</p>
         <h3>the bigger picture</h3>
         <p>Started a Patreon and TikTok today. Nervous about it, but I did it, and posted once on each. I'm hoping this starts something. I want it to make money, sure, but if it takes off in the right way I want to give a lot of it back: random giveaways big enough to let someone take a sabbatical from work or school to pursue game-making or writing for a year. There's so much creative space out there, and enough of us who love these things to pay for them, that it's possible. Might pan out to nothing. In the meantime I'm teaching myself game development, and I believe I'll get a game on Steam. All in, stomping the gas.</p>
-      </div>
-    </details>
+        </div>
+      </details>
 
-    <details class="logentry">
-      <summary>Day 01 <span class="log-date">May 23, 2026</span> &mdash; the first truck moves</summary>
-      <div class="logentry-body">
+      <details class="entry" id="day-01">
+        <summary><time datetime="2026-05-23">2026-05-23</time> <h2>Day 01: the first truck moves</h2></summary>
+        <div class="body">
         <p>Worked with Godot for the first time. Got my first "truck" created and used GDScript to make it move.</p>
         <p>Hit some static with the movement once I ran the code and had to troubleshoot, but eventually got it moving up, down, left and right with the WASD keys.</p>
         <h3>next session</h3>
@@ -438,17 +469,19 @@
           <li>A stop point the truck reaches</li>
           <li>A text prompt that appears when you hit the stop</li>
         </ul>
-      </div>
-    </details>
+        </div>
+      </details>
+    </div>
   </main>
 
   <footer class="foot">
-    <p>Stone Toad &middot; built by hand, no tracking, no ads.
-    <a href="https://github.com/elwoodradley" rel="noopener">github</a> &middot;
-    <a href="https://www.patreon.com/c/StoneToad">patreon</a> &middot;
-    <a href="https://www.tiktok.com/@stonetoaddev">tiktok</a></p>
+    <p>Built by hand. No frameworks.</p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.tiktok.com/@stonetoaddev">TikTok</a>
+      <a href="https://www.patreon.com/c/StoneToad">Patreon</a>
+      <a href="https://github.com/elwoodradley">GitHub</a>
+      <a href="mailto:hello@stonetoad.org">hello@stonetoad.org</a>
+    </nav>
   </footer>
-
-</div>
 </body>
 </html>
