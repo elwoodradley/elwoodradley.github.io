@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garbage Route &mdash; Stone Toad</title>
 <meta name="description" content="A thirteen-stop game where you document an unsettling route that's alive, and keep it appeased.">
-<meta name="theme-color" content="#0a0b0a">
+<meta name="theme-color" content="#121215">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://stonetoad.org/games/garbage-route.html">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <script>
 (function (d, t) {
   try { t = localStorage.getItem("theme"); } catch (e) {}
-  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "stone-toad");
+  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "weimar");
   d.classList.add("js");
 })(document.documentElement);
 </script>
@@ -49,9 +49,9 @@
     <div class="tray needs-js">
       <label for="theme" class="vh">Theme</label>
       <select id="theme">
+        <option value="weimar">Weimar</option>
         <option value="stone-toad">Stone Toad</option>
         <option value="dessau">Dessau</option>
-        <option value="weimar">Weimar</option>
         <option value="porch">Porch Light</option>
       </select>
       <button id="keys" type="button" aria-label="Keyboard shortcuts">?</button>

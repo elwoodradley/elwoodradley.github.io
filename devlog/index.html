@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devlog &mdash; Stone Toad</title>
-<meta name="description" content="Building in the open. Code, screw-ups, and notes on the Linux machines I build on.">
-<meta name="theme-color" content="#0a0b0a">
+<meta name="description" content="Notes on the games I'm building, updated when I can.">
+<meta name="theme-color" content="#121215">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://stonetoad.org/devlog/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Devlog &mdash; Stone Toad">
-<meta property="og:description" content="Building in the open. Code, screw-ups, and notes on the Linux machines I build on.">
+<meta property="og:description" content="Notes on the games I'm building, updated when I can.">
 <meta property="og:image" content="https://stonetoad.org/og.png">
 <meta property="og:url" content="https://stonetoad.org/devlog/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <script>
 (function (d, t) {
   try { t = localStorage.getItem("theme"); } catch (e) {}
-  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "stone-toad");
+  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "weimar");
   d.classList.add("js");
 })(document.documentElement);
 </script>
@@ -49,9 +49,9 @@
     <div class="tray needs-js">
       <label for="theme" class="vh">Theme</label>
       <select id="theme">
+        <option value="weimar">Weimar</option>
         <option value="stone-toad">Stone Toad</option>
         <option value="dessau">Dessau</option>
-        <option value="weimar">Weimar</option>
         <option value="porch">Porch Light</option>
       </select>
       <button id="keys" type="button" aria-label="Keyboard shortcuts">?</button>
@@ -63,8 +63,9 @@
     <header class="tile w4 side">
       <p class="prompt"><b>elwood@stonetoad</b>:~/devlog</p>
       <h1>Devlog</h1>
-      <p class="lead">Building in the open. Code, screw-ups, and some nerdy notes on the
-      Linux machines I like building on. Click a day to read it.</p>
+      <p class="lead">I started this planning to post daily or weekly. That was my naive phase,
+      before my daughter could crawl or walk. I severely overestimated my abilities. I'll try to
+      keep it updated as I build things.</p>
       <p>Days 01 to 13 are about <a href="/games/garbage-route.html">Garbage Route</a>, which is
       shelved for now.</p>
     </header>

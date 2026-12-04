@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games &mdash; Stone Toad</title>
 <meta name="description" content="Games from Stone Toad: Nowhere Kid, Feral Friday, Flyspeck, Cave Crawler, Garbage Route.">
-<meta name="theme-color" content="#0a0b0a">
+<meta name="theme-color" content="#121215">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://stonetoad.org/games/">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <script>
 (function (d, t) {
   try { t = localStorage.getItem("theme"); } catch (e) {}
-  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "stone-toad");
+  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "weimar");
   d.classList.add("js");
 })(document.documentElement);
 </script>
@@ -49,9 +49,9 @@
     <div class="tray needs-js">
       <label for="theme" class="vh">Theme</label>
       <select id="theme">
+        <option value="weimar">Weimar</option>
         <option value="stone-toad">Stone Toad</option>
         <option value="dessau">Dessau</option>
-        <option value="weimar">Weimar</option>
         <option value="porch">Porch Light</option>
       </select>
       <button id="keys" type="button" aria-label="Keyboard shortcuts">?</button>
@@ -90,13 +90,15 @@
     <article class="tile w6" id="flyspeck">
       <h2>Flyspeck</h2>
       <p class="meta"><span class="status">in progress</span> / mobile, web / free</p>
-      <p>Land on piles of filth, feed and score, then bail before the toad's tongue catches you. A small free thing to leave on your phone.</p>
+      <p>Land on piles of filth, feed and score, then bail before the toad's tongue catches you. A fun, free game to play while pooping.</p>
     </article>
 
     <article class="tile w6" id="cave-crawler">
       <h2>Cave Crawler</h2>
       <p class="meta"><span class="status">in progress</span> / terminal</p>
-      <p>A text RPG that runs in the terminal. Explore a cave, find gold, survive goblins, and try not to die. I'm building it night by night to learn Python.</p>
+      <p>An old school terminal text adventure RPG. Explore, fight monsters, mages, goblins, and
+      many other things. A mashup of ideas from my favorite fantasy books over the years,
+      particularly the ones with Elminster, Raistlin, Drizzt, and Jarlaxle. I'm building it night by night to learn Python.</p>
     </article>
 
     <article class="tile link w6" id="garbage-route">

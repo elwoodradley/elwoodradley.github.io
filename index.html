@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stone Toad</title>
 <meta name="description" content="Small games, made to be set down. Made by one person for people with lives.">
-<meta name="theme-color" content="#0a0b0a">
+<meta name="theme-color" content="#121215">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://stonetoad.org/">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <script>
 (function (d, t) {
   try { t = localStorage.getItem("theme"); } catch (e) {}
-  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "stone-toad");
+  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "weimar");
   d.classList.add("js");
 })(document.documentElement);
 </script>
@@ -49,9 +49,9 @@
     <div class="tray needs-js">
       <label for="theme" class="vh">Theme</label>
       <select id="theme">
+        <option value="weimar">Weimar</option>
         <option value="stone-toad">Stone Toad</option>
         <option value="dessau">Dessau</option>
-        <option value="weimar">Weimar</option>
         <option value="porch">Porch Light</option>
       </select>
       <button id="keys" type="button" aria-label="Keyboard shortcuts">?</button>
@@ -63,11 +63,13 @@
     <section class="tile hero w8">
       <p class="prompt"><b>elwood@stonetoad</b>:~</p>
       <h1>Small games, made to be set down.</h1>
-      <p class="lead">One person makes everything here: the games, the words, the
-      machines they run on. I keep the work small on purpose, games that respect your
-      time, the way the ones I grew up on did. Built for people with kids asleep down
-      the hall and ten minutes to themselves. Avid reader, sporadic writer. These are
-      my hobbies, and I'm glad to share them with you.</p>
+      <p class="lead">Welcome to my little hobby that I work on after my daughter goes to bed.
+      The games I'm designing are short on purpose because they're for people with kids, like
+      me, who sadly (but also not so sadly, because being a dad is the fucking best) don't have
+      time to grind games anymore.</p>
+      <p class="lead">Here you'll see some of the games I'm working on and some of my writing.
+      I'm an avid reader. I love getting lost in a novel or poetry, and I enjoy writing both as
+      well.</p>
       <svg class="toad" viewBox="0 0 120 84" width="120" height="84" aria-hidden="true">
         <path class="skin" d="M4 84C4 50 26 34 60 34s56 16 56 50z"/>
         <circle class="left" cx="33" cy="25" r="20"/><circle class="right" cx="87" cy="25" r="20"/>
@@ -79,22 +81,22 @@
     <section class="tile beliefs w4">
       <h2>What I believe</h2>
       <ul>
-        <li><strong>Your time is precious.</strong> If you spend some on a thing I made, I want
-        it to be worth it.</li>
-        <li><strong>Games should end.</strong> Play in small bits, between the rest of living.
-        Then set it down.</li>
-        <li><strong>Small is the point.</strong> I write the code, write the words, and set up
-        the machines myself.</li>
-        <li><strong>No tracking, no ads.</strong> Just the games and the words.</li>
+        <li><strong>Time is precious.</strong> Seriously. Spending your time on something I built
+        means a lot, and I want it to be worth it.</li>
+        <li><strong>Games should end.</strong> I like a short, punchy game that I can get the
+        satisfaction of beating.</li>
+        <li><strong>Small is the point.</strong> I write the code, write the dialogue, and set up
+        the machines myself. I'm still new to this and learning.</li>
       </ul>
     </section>
 
     <article class="tile link w8 tall">
       <img class="shot" src="/img/nowhere-kid-title.webp" width="1280" height="720" alt="Nowhere Kid title screen: an empty road running toward a small city and a water tower at dusk">
       <h2><a href="/games/#nowhere-kid">Nowhere Kid</a></h2>
-      <p class="meta"><span class="status">in progress</span> / Windows, macOS</p>
-      <p class="lead">A kid walks out of a house in Dayton, Ohio, and the world becomes a
-      16-bit RPG. About an hour and a half, start to finish.</p>
+      <p class="meta"><span class="status">in progress</span> / Windows, macOS / about 90 minutes</p>
+      <p class="lead">My (small) take on the RPGs of old. If you think about them, they are
+      absolutely insane. A 12-year-old kid leaves home, goes on adventures, teams up with adults,
+      kills people, gets rich, etc. This is just my attempt at a dry, humorous riff on that.</p>
     </article>
 
     <article class="tile link w4">
@@ -106,13 +108,15 @@
     <article class="tile link w4">
       <h2><a href="/games/#flyspeck">Flyspeck</a></h2>
       <p class="meta"><span class="status">in progress</span> / mobile, web</p>
-      <p>Land on piles of filth, feed and score, then bail before the toad's tongue catches you. A small free thing to leave on your phone.</p>
+      <p>Land on piles of filth, feed and score, then bail before the toad's tongue catches you. A fun, free game to play while pooping.</p>
     </article>
 
     <article class="tile link w4">
       <h2><a href="/games/#cave-crawler">Cave Crawler</a></h2>
       <p class="meta"><span class="status">in progress</span> / terminal</p>
-      <p>A text RPG that runs in the terminal. Explore a cave, find gold, survive goblins, and try not to die.</p>
+      <p>An old school terminal text adventure RPG. Explore, fight monsters, mages, goblins, and
+      many other things. A mashup of ideas from my favorite fantasy books over the years,
+      particularly the ones with Elminster, Raistlin, Drizzt, and Jarlaxle.</p>
     </article>
 
     <section class="tile">

@@ -8,31 +8,31 @@
    accent, the toad's eyes, and corner rounding.
    ------------------------------------------------------------------------ */
 
-:root {                              /* Stone Toad, the default */
+:root {                              /* Weimar, Bauhaus dark, the default */
   color-scheme: dark;
-  --accent: #5cff5c;
-  --selection: #2b352b;
-  --muted: #6f786f;
-  --background: #121512;
-  --dark-background: #0a0b0a;
-  --darker-background: #060706;
-  --lighter-background: #1c211c;
-  --foreground: #dfe6dc;
-  --dark-foreground: #9aa59a;
-  --light-foreground: #eef3ec;
-  --bright-foreground: #ffffff;
-  --red: #ff6b5e;      --bright-red: #ff8d82;
-  --orange: #ff9340;   --brown: #a0703c;
-  --yellow: #ffb000;   --bright-yellow: #ffc94d;
-  --green: #5cff5c;    --bright-green: #93ff93;
-  --cyan: #5fd7c4;     --bright-cyan: #93e8da;
-  --blue: #6fa8ff;     --bright-blue: #9dc4ff;
-  --magenta: #d58cff;  --bright-magenta: #e4b3ff;
+  --accent: #E04A3F;
+  --selection: #34343C;
+  --muted: #5E5C58;
+  --background: #18181C;
+  --dark-background: #121215;
+  --darker-background: #0C0C0E;
+  --lighter-background: #24242A;
+  --foreground: #EDE6D6;
+  --dark-foreground: #8C8A85;
+  --light-foreground: #EDE6D6;
+  --bright-foreground: #FAF6EC;
+  --red: #E04A3F;      --bright-red: #F0685D;
+  --orange: #E8833A;   --brown: #8A5A2B;
+  --yellow: #F2B91E;   --bright-yellow: #F7CC55;
+  --green: #9AA65A;    --bright-green: #B5C074;
+  --cyan: #7FB3C8;     --bright-cyan: #A3CBDB;
+  --blue: #5B8BE0;     --bright-blue: #7FA6EB;
+  --magenta: #B07AA1;  --bright-magenta: #C99AB9;
 
-  --link: var(--green);
-  --on-accent: #0a0b0a;
-  --eye-left: var(--accent);
-  --eye-right: var(--accent);
+  --link: var(--yellow);
+  --on-accent: #0C0C0E;
+  --eye-left: var(--yellow);
+  --eye-right: var(--blue);
   --radius: 0px;
 }
 
@@ -63,31 +63,31 @@
   --eye-right: var(--blue);
 }
 
-[data-theme="weimar"] {              /* Bauhaus, dark */
+[data-theme="stone-toad"] {          /* the brand green */
   color-scheme: dark;
-  --accent: #E04A3F;
-  --selection: #34343C;
-  --muted: #5E5C58;
-  --background: #18181C;
-  --dark-background: #121215;
-  --darker-background: #0C0C0E;
-  --lighter-background: #24242A;
-  --foreground: #EDE6D6;
-  --dark-foreground: #8C8A85;
-  --light-foreground: #EDE6D6;
-  --bright-foreground: #FAF6EC;
-  --red: #E04A3F;      --bright-red: #F0685D;
-  --orange: #E8833A;   --brown: #8A5A2B;
-  --yellow: #F2B91E;   --bright-yellow: #F7CC55;
-  --green: #9AA65A;    --bright-green: #B5C074;
-  --cyan: #7FB3C8;     --bright-cyan: #A3CBDB;
-  --blue: #5B8BE0;     --bright-blue: #7FA6EB;
-  --magenta: #B07AA1;  --bright-magenta: #C99AB9;
+  --accent: #5cff5c;
+  --selection: #2b352b;
+  --muted: #6f786f;
+  --background: #121512;
+  --dark-background: #0a0b0a;
+  --darker-background: #060706;
+  --lighter-background: #1c211c;
+  --foreground: #dfe6dc;
+  --dark-foreground: #9aa59a;
+  --light-foreground: #eef3ec;
+  --bright-foreground: #ffffff;
+  --red: #ff6b5e;      --bright-red: #ff8d82;
+  --orange: #ff9340;   --brown: #a0703c;
+  --yellow: #ffb000;   --bright-yellow: #ffc94d;
+  --green: #5cff5c;    --bright-green: #93ff93;
+  --cyan: #5fd7c4;     --bright-cyan: #93e8da;
+  --blue: #6fa8ff;     --bright-blue: #9dc4ff;
+  --magenta: #d58cff;  --bright-magenta: #e4b3ff;
 
-  --link: var(--yellow);
-  --on-accent: #0C0C0E;
-  --eye-left: var(--yellow);
-  --eye-right: var(--blue);
+  --link: var(--green);
+  --on-accent: #0a0b0a;
+  --eye-left: var(--accent);
+  --eye-right: var(--accent);
 }
 
 [data-theme="porch"] {               /* Porch Light, warm and friendly */

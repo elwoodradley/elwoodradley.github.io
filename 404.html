@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404: route not found</title>
 <meta name="description" content="That page isn't on the route.">
-<meta name="theme-color" content="#0a0b0a">
+<meta name="theme-color" content="#121215">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <!-- pick the theme before anything paints -->
 <script>
 (function (d, t) {
   try { t = localStorage.getItem("theme"); } catch (e) {}
-  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "stone-toad");
+  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "weimar");
   d.classList.add("js");
 })(document.documentElement);
 </script>
@@ -42,9 +42,9 @@
     <div class="tray needs-js">
       <label for="theme" class="vh">Theme</label>
       <select id="theme">
+        <option value="weimar">Weimar</option>
         <option value="stone-toad">Stone Toad</option>
         <option value="dessau">Dessau</option>
-        <option value="weimar">Weimar</option>
         <option value="porch">Porch Light</option>
       </select>
       <button id="keys" type="button" aria-label="Keyboard shortcuts">?</button>
