@@ -16,6 +16,8 @@ FILES
   games/garbage-route.html  game page (copy as a template for others)
   devlog/index.html         devlog
   writing/index.html        poems + novels
+  gear/index.html           list of hardware reviews
+  gear/xps-vs-x9.html       a review (copy as a template for others)
   style.css                 all styling, themes at the top
   site.js                   theme menu, clock, keyboard shortcuts
   fonts/, img/              JetBrains Mono, screenshots

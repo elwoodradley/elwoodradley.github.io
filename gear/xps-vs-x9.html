@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dell XPS 14 vs. ThinkPad X9 &mdash; Stone Toad</title>
+<meta name="description" content="I bought an XPS to prove my ThinkPad X9 was the better laptop. Three months later, I still have both.">
+<meta name="theme-color" content="#121215">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://stonetoad.org/gear/xps-vs-x9.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dell XPS 14 vs. ThinkPad X9 &mdash; Stone Toad">
+<meta property="og:description" content="I bought an XPS to prove my ThinkPad X9 was the better laptop. Three months later, I still have both.">
+<meta property="og:image" content="https://stonetoad.org/og.png">
+<meta property="og:url" content="https://stonetoad.org/gear/xps-vs-x9.html">
+<meta name="twitter:card" content="summary_large_image">
+<!-- pick the theme before anything paints -->
+<script>
+(function (d, t) {
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "weimar");
+  d.classList.add("js");
+})(document.documentElement);
+</script>
+<link rel="preload" href="/fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="/">
+      <svg class="toad" viewBox="0 0 120 84" width="26" height="18" aria-hidden="true">
+        <path class="skin" d="M4 84C4 50 26 34 60 34s56 16 56 50z"/>
+        <circle class="left" cx="33" cy="25" r="20"/><circle class="right" cx="87" cy="25" r="20"/>
+        <rect class="dark" x="22" y="20" width="22" height="8" rx="4"/><rect class="dark" x="76" y="20" width="22" height="8" rx="4"/>
+        <path class="mouth" d="M34 62q26 10 52 0"/>
+      </svg>
+      Stone Toad
+    </a>
+    <nav aria-label="Main">
+      <a href="/"><span aria-hidden="true">1</span> home</a>
+      <a href="/games/"><span aria-hidden="true">2</span> games</a>
+      <a href="/devlog/"><span aria-hidden="true">3</span> devlog</a>
+      <a href="/writing/"><span aria-hidden="true">4</span> writing</a>
+      <a href="/gear/" aria-current="page"><span aria-hidden="true">5</span> gear</a>
+      <a href="/about.html"><span aria-hidden="true">6</span> about</a>
+    </nav>
+    <div class="tray needs-js">
+      <label for="theme" class="vh">Theme</label>
+      <select id="theme">
+        <option value="weimar">Weimar</option>
+        <option value="stone-toad">Stone Toad</option>
+        <option value="dessau">Dessau</option>
+        <option value="porch">Porch Light</option>
+      </select>
+      <button id="keys" type="button" aria-label="Keyboard shortcuts">?</button>
+      <span id="clock"></span>
+    </div>
+  </header>
+
+  <main id="main" class="tiles">
+    <header class="tile w4 side">
+      <p class="prompt"><b>elwood@stonetoad</b>:~/gear/xps-vs-x9</p>
+      <h1>Dell XPS 14 vs. ThinkPad X9</h1>
+      <p class="meta"><time datetime="2026-12-04">2026-12-04</time></p>
+      <p class="lead">If I could only keep one: the X9.</p>
+    </header>
+
+    <article class="tile w8 prose">
+    <table>
+      <thead><tr><td></td><th scope="col">XPS 14</th><th scope="col">X9</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Chip</th><td>Core Ultra X7 358H</td><td>Core Ultra 7 268V vPro</td></tr>
+        <tr><th scope="row">Memory</th><td>32GB</td><td>32GB</td></tr>
+        <tr><th scope="row">Storage</th><td>1TB</td><td>256GB, swapped for my own 1TB</td></tr>
+        <tr><th scope="row">Screen</th><td>2.8K OLED touch</td><td>2.8K OLED touch</td></tr>
+        <tr><th scope="row">Color</th><td>Graphite</td><td>Thunder Gray</td></tr>
+        <tr><th scope="row">Came with</th><td>Windows</td><td>Ubuntu</td></tr>
+        <tr><th scope="row">Omarchy install</th><td>55 seconds</td><td>1 minute 10 seconds</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The X9</h2>
+
+    <p>I'm a complete hardware nerd. Last year I bought the Lenovo ThinkPad X9 14 Aura Edition. I
+    went with the Thunder Gray colorway, 2.8K OLED touchscreen display, Core Ultra 7 268V vPro,
+    Ubuntu from the factory, 32GB of RAM, and a 256GB SSD that I replaced with my own 1TB. I was a
+    huge fan of the T480s I had been running Linux on the past few years. I wanted a new, modern
+    machine, and I liked ThinkPads from my time on the T480s, so I decided to stick with them.</p>
+
+    <p>I know some people say the X9 isn't a &ldquo;real&rdquo; ThinkPad because it's missing the
+    nub pointer, but this is certainly a ThinkPad. The build quality is insane, and the keyboard is
+    quite easily the best keyboard I've ever used on a laptop. It blows every other laptop keyboard
+    out of the water. It's the perfect laptop in many ways. I honestly can't find any faults with
+    it.</p>
+
+    <p>I ran into some issues with it running Ubuntu. It broke a couple times and I had to tinker
+    with it to get it back up and running. I had some issues with the webcam being picked up, and
+    then when it was picked up, it showed upside down and discolored, etc. I went through a few
+    familiar distros on there after Ubuntu, MX Linux and Pop!_OS, and then I saw Omarchy gaining
+    some traction, so I wanted to see what that was about. Well, spoiler alert, it might be the best
+    distro (or dotfiles, or whatever the hell you want to label it) that I've used. That is a review
+    for another time, though.</p>
+
+    <p>But regardless, I installed Omarchy on the X9 (in 1 minute 10 seconds), and it has run
+    flawlessly. The webcam and fingerprint scanner both run perfectly. I was convinced I had found my
+    &ldquo;forever&rdquo; laptop.</p>
+
+    <h2>The XPS</h2>
+
+    <p>A little backstory: in 2022 I owned a Dell XPS 13 Plus, and it was, in my opinion, the best
+    looking laptop ever made. The sleek frame, haptic glass trackpad, edge-to-edge zero lattice
+    keyboard; ahhh, it was beautiful (minus the horrific capacitive touch row). Probably my favorite
+    laptop I've owned. However, it met its demise when it hit escape velocity from my bookbag off the
+    tonneau cover on my truck.</p>
+
+    <p>And then, to my surprise, in 2026 Dell announced they were bringing the XPS back. The same
+    sleek design language, the same zero lattice keyboard, actual function keys. Holy fuck, my
+    prayers had been answered. But I just found my dream laptop in the X9, right? Have no fear, I'll
+    buy an XPS to test it out and then return it when I confirm my suspicion that the X9 is the best
+    laptop available.</p>
+
+    <p>So I ordered one. I went with the Graphite colorway, 2.8K OLED touchscreen display, Core Ultra
+    X7 358H, 32GB of RAM, and a 1TB SSD, and I wiped Windows and installed Omarchy on here as well
+    (in 55 seconds). Well, here I am 3 months later, and the XPS is still around. I'm typing this on
+    it right now.</p>
+
+    <p>It is, without a doubt, the best looking laptop ever made, handily beating out its
+    predecessor, the XPS 13 Plus. The Graphite colorway looks incredible. The build quality, the
+    backlighting, the screen, everything about it is premium. It's like a spaceship. The keyboard
+    does take some getting used to, and it's nowhere near the X9's. It's not even in the same
+    universe. But it's doable and not terrible, which isn't nothing.</p>
+
+    <h2>So which one?</h2>
+
+    <p>I don't know which one is better. I know I enjoy typing on the X9 more and I enjoy the
+    fingerprint scanner, but I feel cooler on the XPS and like looking at it better. They are both
+    incredibly premium laptops and you can't go wrong with either, particularly if you're running
+    Linux, which I think is a must these days.</p>
+
+    <p>If I could only keep one, I think I would have to sadly say goodbye to the XPS. The keyboard,
+    fingerprint scanner, and HDMI port on the X9 are convenient enough that that would probably be
+    the deciding factor. I don't really hate or have any real complaints about either one.</p>
+
+    <p>I think if you're looking at these two laptops, the deciding factor will be your workflow. If
+    you need multicore processing speed, the XPS is your buy. The Panther Lake chip is incredible. If
+    you need a general, do-it-all laptop for browsing, light coding or learning a programming
+    language, school work, and streaming videos, the X9 will suit you incredibly well, particularly
+    if you're a writer. The keyboard is something special.</p>
+
+    <p>I use both of them in my rotation now, though I'm floating selling one, as I just placed a
+    preorder for the new batch of Framework 13 Pros, because obviously I need ANOTHER premium dev
+    machine.</p>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p>Built by hand. No frameworks.</p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.tiktok.com/@stonetoaddev">TikTok</a>
+      <a href="https://www.patreon.com/c/StoneToad">Patreon</a>
+      <a href="https://github.com/elwoodradley">GitHub</a>
+      <a href="mailto:hello@stonetoad.org">hello@stonetoad.org</a>
+    </nav>
+  </footer>
+</body>
+</html>
