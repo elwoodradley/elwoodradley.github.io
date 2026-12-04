@@ -1,5 +1,5 @@
-STONE TOAD: hand-built site
-===========================
+STONE TOAD
+==========
 
 Plain HTML, one CSS file, one small JS file. No build step, no framework.
 Edit a file, commit, push. GitHub Pages does the rest.
