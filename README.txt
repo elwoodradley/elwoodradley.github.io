@@ -21,7 +21,6 @@ FILES
   style.css                 all styling, themes at the top
   site.js                   theme menu, clock, keyboard shortcuts
   fonts/, img/              JetBrains Mono, screenshots
-  clearrun/                 Clear Run, a separate app with its own styling
 
 ADD A DEVLOG POST
   In devlog/index.html, copy a <details class="entry"> block to the top of the
