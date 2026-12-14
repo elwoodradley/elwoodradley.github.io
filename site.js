@@ -28,6 +28,10 @@ themeMenu.value = root.dataset.theme;
 themeMenu.addEventListener("change", () => setTheme(themeMenu.value));
 paintBrowserBar();
 
+// "Try it on this site" buttons on the made page
+document.querySelectorAll("[data-try-theme]").forEach((button) =>
+  button.addEventListener("click", () => setTheme(button.dataset.tryTheme)));
+
 // ---- clock ----
 
 function tick() {

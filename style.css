@@ -116,6 +116,58 @@
   --radius: 14px;
 }
 
+[data-theme="joan"] {                /* Joan of Arc, dark woodcut */
+  color-scheme: dark;
+  --accent: #ff5533;
+  --selection: #1c2861;
+  --muted: #757a9c;
+  --background: #080a16;
+  --dark-background: #05060f;
+  --darker-background: #030409;
+  --lighter-background: #141a38;
+  --foreground: #e8dcc6;
+  --dark-foreground: #a89f90;
+  --light-foreground: #f0e6d4;
+  --bright-foreground: #fff6e4;
+  --red: #f0483e;      --bright-red: #ff7262;
+  --orange: #f58a42;   --brown: #94633f;
+  --yellow: #e9b44c;   --bright-yellow: #ffd27a;
+  --green: #9db57c;    --bright-green: #bdd49a;
+  --cyan: #94b8c9;     --bright-cyan: #b9d8e6;
+  --blue: #7590ff;     --bright-blue: #9db1ff;
+  --magenta: #cf86a6;  --bright-magenta: #eba9c4;
+
+  --link: var(--yellow);
+  --on-accent: #05060f;
+}
+
+[data-theme="chromancer"] {          /* Chromancer, neon on near-black */
+  color-scheme: dark;
+  --accent: #ffc21a;
+  --selection: #2a2350;
+  --muted: #6f6b9c;
+  --background: #04030a;
+  --dark-background: #020206;
+  --darker-background: #000000;
+  --lighter-background: #12101f;
+  --foreground: #e6e4f7;
+  --dark-foreground: #8e8ab8;
+  --light-foreground: #c4c1e0;
+  --bright-foreground: #ffffff;
+  --red: #ff2e55;      --bright-red: #ff6b86;
+  --orange: #ff7a1a;   --brown: #9a6a3a;
+  --yellow: #ffc21a;   --bright-yellow: #ffe066;
+  --green: #2dffa0;    --bright-green: #8dffcb;
+  --cyan: #19e3ff;     --bright-cyan: #8af1ff;
+  --blue: #3d7bff;     --bright-blue: #7da7ff;
+  --magenta: #a366ff;  --bright-magenta: #ff4fd0;
+
+  --link: var(--cyan);
+  --on-accent: #020206;
+  --eye-left: var(--bright-magenta);
+  --eye-right: var(--cyan);
+}
+
 /* ---- base ---- */
 
 @font-face {
@@ -250,6 +302,23 @@ a:hover { text-decoration-thickness: 2px; }
 .log li { display: flex; gap: 0.2rem 1.5rem; flex-wrap: wrap; padding: 0.6rem 0; border-top: 1px solid var(--border); }
 .log time, .entry time { font: 0.85rem/1.9 var(--mono); color: var(--quiet); }
 
+/* ---- made ---- */
+
+.group { grid-column: 1 / -1; padding: 1.25rem 0.75rem 0; font: 700 0.8rem/1.4 var(--mono); letter-spacing: 0; color: var(--quiet); }
+.tile > h3, .feature h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+.shot.smooth { image-rendering: auto; }
+.shot.crop { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.cmd {
+  padding: 0.7rem 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all;
+  background: var(--dark-background); border: 1px solid var(--border); border-radius: calc(var(--radius) / 2);
+  font: 0.8rem/1.6 var(--mono);
+}
+.cmd code { font: inherit; }
+.try {
+  margin-right: 1rem; padding: 0.45rem 0.9rem; cursor: pointer; font: 700 0.8rem/1.4 var(--mono);
+  background: var(--accent); color: var(--on-accent); border: 0; border-radius: calc(var(--radius) / 2);
+}
+
 /* ---- reading pages ---- */
 
 .prose { font-size: 1.08rem; line-height: 1.7; }
@@ -339,7 +408,7 @@ dialog button {
   .bar { position: static; grid-template-columns: 1fr auto; padding: 0; }
   .brand { padding-left: 0.75rem; }
   .tray { padding-right: 0.4rem; }
-  .bar nav { grid-column: 1 / -1; grid-row: 2; border-top: 1px solid var(--border); overflow: hidden; border-radius: 0 0 var(--radius) var(--radius); }
+  .bar nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; border-top: 1px solid var(--border); overflow: hidden; border-radius: 0 0 var(--radius) var(--radius); }
   .bar nav a { flex: 1; justify-content: center; padding: 0 0.3rem; }
   .bar nav a span, #clock { display: none; }
   html { scroll-padding-top: 1rem; }

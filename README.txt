@@ -14,6 +14,7 @@ FILES
   404.html                  page not found
   games/index.html          all games
   games/garbage-route.html  game page (copy as a template for others)
+  made/index.html           apps, plugins and themes
   devlog/index.html         devlog
   writing/index.html        poems + novels
   gear/index.html           list of hardware reviews
@@ -29,6 +30,11 @@ ADD A DEVLOG POST
 
 ADD A POEM
   In writing/index.html, copy the <article> and paste it above the first one.
+
+ADD AN APP, PLUGIN OR THEME
+  In made/index.html, copy an <article> in the right group and change the
+  text, links and install command. Screenshots go in img/made/ as .webp,
+  about 1280 wide.
 
 ADD A THEME
   In style.css, copy a [data-theme] block and paste in the colors from any

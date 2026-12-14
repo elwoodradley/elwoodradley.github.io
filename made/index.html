@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made &mdash; Stone Toad</title>
+<meta name="description" content="Apps, plugins and themes from Stone Toad: SPAWN, haunt, git-cities, and plugins and themes for Omarchy.">
+<meta name="theme-color" content="#121215">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://stonetoad.org/made/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Made &mdash; Stone Toad">
+<meta property="og:description" content="Apps, plugins and themes from Stone Toad: SPAWN, haunt, git-cities, and plugins and themes for Omarchy.">
+<meta property="og:image" content="https://stonetoad.org/og.png">
+<meta property="og:url" content="https://stonetoad.org/made/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- pick the theme before anything paints -->
+<script>
+(function (d, t) {
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  d.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "dessau" : "weimar");
+  d.classList.add("js");
+})(document.documentElement);
+</script>
+<link rel="preload" href="/fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="/">
+      <svg class="toad" viewBox="0 0 120 84" width="26" height="18" aria-hidden="true">
+        <path class="skin" d="M4 84C4 50 26 34 60 34s56 16 56 50z"/>
+        <circle class="left" cx="33" cy="25" r="20"/><circle class="right" cx="87" cy="25" r="20"/>
+        <rect class="dark" x="22" y="20" width="22" height="8" rx="4"/><rect class="dark" x="76" y="20" width="22" height="8" rx="4"/>
+        <path class="mouth" d="M34 62q26 10 52 0"/>
+      </svg>
+      Stone Toad
+    </a>
+    <nav aria-label="Main">
+      <a href="/"><span aria-hidden="true">1</span> home</a>
+      <a href="/games/"><span aria-hidden="true">2</span> games</a>
+      <a href="/made/" aria-current="page"><span aria-hidden="true">3</span> made</a>
+      <a href="/devlog/"><span aria-hidden="true">4</span> devlog</a>
+      <a href="/writing/"><span aria-hidden="true">5</span> writing</a>
+      <a href="/gear/"><span aria-hidden="true">6</span> gear</a>
+      <a href="/about.html"><span aria-hidden="true">7</span> about</a>
+    </nav>
+    <div class="tray needs-js">
+      <label for="theme" class="vh">Theme</label>
+      <select id="theme">
+        <option value="weimar">Weimar</option>
+        <option value="stone-toad">Stone Toad</option>
+        <option value="dessau">Dessau</option>
+        <option value="porch">Porch Light</option>
+        <option value="joan">Joan of Arc</option>
+        <option value="chromancer">Chromancer</option>
+      </select>
+      <button id="keys" type="button" aria-label="Keyboard shortcuts">?</button>
+      <span id="clock"></span>
+    </div>
+  </header>
+
+  <main id="main" class="tiles fill">
+    <header class="tile">
+      <p class="prompt"><b>elwood@stonetoad</b>:~/made</p>
+      <h1>Made</h1>
+      <p class="lead">The apps, plugins and themes I've built. Unlike the games, most of these
+      you can install right now. A lot of it is for <a href="https://omarchy.org">Omarchy</a>,
+      the Linux setup I run on everything.</p>
+    </header>
+
+    <h2 class="group">apps</h2>
+
+    <article class="tile feature" id="spawn">
+      <img class="shot smooth" src="/img/made/spawn.webp" width="1440" height="874" alt="SPAWN with a Python file open and its results below: a finished run, a plain-language note that validation loss started rising at epoch 14, and a chart of loss against validation loss">
+      <div>
+      <h3>SPAWN</h3>
+      <p class="meta"><span class="status">in progress</span> / Linux, macOS, Windows / build from source</p>
+      <p class="lead">A small, fast Python IDE for students learning Python, data science and
+      machine learning. It runs your code and shows you what it's doing, right beside the code.</p>
+      <p>I built this specifically so that there is no AI inside of it. Which is ironic,
+      considering I used Claude Code to help me build it. Two reasons for that. One, I would
+      obviously never be able to build something like this myself in a short amount of time. Two,
+      I haven't found an IDE for beginners, particularly beginners in ML and AI, that doesn't have
+      AI assistance in it.</p>
+      <p>I'm not anti-AI. I'm very pro-AI. But for me, having an AI assistant in the IDEs I was
+      using to learn Python was a hindrance, not a help. Learning the language on my own, without
+      something suggesting my next line or function, is better. You write the code, and SPAWN
+      shows you what it does.</p>
+      <p><a href="https://github.com/elwoodradley/spawn">SPAWN on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="tile w6" id="haunt">
+      <img class="shot smooth" src="/img/made/haunt.webp" width="800" height="513" loading="lazy" alt="haunt's settings screen: a list of Ghostty option groups on the left, controls for theme and colors in the middle, and a live terminal preview on the right">
+      <h3>haunt</h3>
+      <p class="meta">macOS, Linux / build from source</p>
+      <p>A graphical editor for the Ghostty terminal's config. Every option gets a real control
+      and a live preview, and it edits your actual config file without wrecking your comments.</p>
+      <p><a href="https://github.com/elwoodradley/haunt">haunt on GitHub</a></p>
+    </article>
+
+    <article class="tile w6" id="git-cities">
+      <img class="shot smooth" src="/img/made/git-cities.webp" width="1280" height="720" loading="lazy" alt="git-cities playing SPAWN's history: a neon city of glowing blocks, one per file, grouped into districts by folder, with the date, commit count and a timeline bar">
+      <h3>git-cities</h3>
+      <p class="meta">any OS / needs uv and git</p>
+      <p>Turns a git repository's history into an animated 3D city. Directories are districts,
+      files are buildings, and authors are drones that fly to whatever they touch. Watch it live
+      in the browser or export it to video.</p>
+      <pre class="cmd"><code>uvx --from git+https://github.com/elwoodradley/git-cities git-cities serve .</code></pre>
+      <p><a href="https://github.com/elwoodradley/git-cities">git-cities on GitHub</a></p>
+    </article>
+
+    <h2 class="group">omarchy plugins</h2>
+
+    <article class="tile w4" id="omamove">
+      <img class="shot smooth crop" src="/img/made/omamove.webp" width="900" height="1151" loading="lazy" alt="The omamove panel: buttons to send or receive a setup, a summary of what moves and what stays, and a card for each computer">
+      <h3>omamove</h3>
+      <p class="meta"><span class="status">pre-release</span></p>
+      <p>Moves your whole Omarchy setup to a new computer. The new one shows a code, you type
+      it on the old one, and your apps, plugins, themes and config go across your own network. No
+      accounts, no cloud.</p>
+      <pre class="cmd"><code>omarchy plugin add https://github.com/elwoodradley/omarchy-omamove.git --enable</code></pre>
+      <p><a href="https://github.com/elwoodradley/omarchy-omamove">omamove on GitHub</a></p>
+    </article>
+
+    <article class="tile w4" id="omaglyph">
+      <img class="shot smooth crop" src="/img/made/omaglyph.webp" width="864" height="1038" loading="lazy" alt="The omaglyph picker: plain, accent and gradient colouring, and rows of symbols grouped under Omarchy, Heraldry, Arcana and Alchemy">
+      <h3>omaglyph</h3>
+      <p class="meta">bar widget</p>
+      <p>The Omarchy menu button with a symbol of your choice. 160 to pick from, colored plain,
+      with the theme's accent, or with its window border gradient.</p>
+      <p><a href="https://github.com/elwoodradley/omarchy-omaglyph#install">Install steps on GitHub</a></p>
+    </article>
+
+    <article class="tile w4" id="window-lens">
+      <img class="shot smooth crop" src="/img/made/windowlens.webp" width="1280" height="757" loading="lazy" alt="Window Lens showing a note's title in the Omarchy bar, with a card below listing the app, workspace and full file path">
+      <h3>Window Lens</h3>
+      <p class="meta">bar widget</p>
+      <p>Shows the focused window's title in the bar, but only for the apps you choose. Click it
+      for the full path of the file you have open.</p>
+      <pre class="cmd"><code>omarchy plugin add https://github.com/elwoodradley/omarchy-window-lens.git --enable</code></pre>
+      <p><a href="https://github.com/elwoodradley/omarchy-window-lens">Window Lens on GitHub</a></p>
+    </article>
+
+    <h2 class="group">omarchy themes</h2>
+
+    <article class="tile w6" id="joan-of-arc">
+      <img class="shot smooth" src="/img/made/joan.webp" width="1280" height="720" loading="lazy" alt="Joan of Arc theme: a woodcut of Joan in armor holding a banner against a red sun on cobalt blue, with a code editor and terminal in the theme's colors">
+      <h3>Joan of Arc</h3>
+      <p class="meta">dark / 8 wallpapers</p>
+      <p>A dark woodcut theme in cobalt, vermilion, bone and gold. The eight wallpapers tell her
+      story in order.</p>
+      <pre class="cmd"><code>omarchy theme install https://github.com/elwoodradley/omarchy-joan-of-arc-theme</code></pre>
+      <p><button class="try needs-js" type="button" data-try-theme="joan">Try it on this site</button>
+      <a href="https://github.com/elwoodradley/omarchy-joan-of-arc-theme">Joan of Arc on GitHub</a></p>
+    </article>
+
+    <article class="tile w6" id="chromancer">
+      <img class="shot smooth" src="/img/made/chromancer.webp" width="1280" height="720" loading="lazy" alt="Chromancer theme: code and a terminal in saturated neon colors on near-black, over a wallpaper of multicolor light trails">
+      <h3>Chromancer</h3>
+      <p class="meta">dark / 7 wallpapers</p>
+      <p>A neon theme with a full spectrum of saturated color on near-black. All seven wallpapers
+      were drawn in code.</p>
+      <pre class="cmd"><code>omarchy theme install https://github.com/elwoodradley/omarchy-chromancer-theme</code></pre>
+      <p><button class="try needs-js" type="button" data-try-theme="chromancer">Try it on this site</button>
+      <a href="https://github.com/elwoodradley/omarchy-chromancer-theme">Chromancer on GitHub</a></p>
+    </article>
+
+    <article class="tile w6" id="bauhaus-weimar">
+      <img class="shot smooth" src="/img/made/weimar.webp" width="1280" height="720" loading="lazy" alt="Bauhaus Weimar wallpaper: a yellow triangle, red square and blue circle on an ink-black ground">
+      <h3>Bauhaus Weimar</h3>
+      <p class="meta">dark / 6 wallpapers</p>
+      <p>Ink-black ground, cream type, and the primary red, yellow and blue as signals. This
+      site's default dark theme.</p>
+      <pre class="cmd"><code>omarchy theme install https://github.com/elwoodradley/omarchy-bauhaus-weimar-theme</code></pre>
+      <p><button class="try needs-js" type="button" data-try-theme="weimar">Try it on this site</button>
+      <a href="https://github.com/elwoodradley/omarchy-bauhaus-weimar-theme">Bauhaus Weimar on GitHub</a></p>
+    </article>
+
+    <article class="tile w6" id="bauhaus-dessau">
+      <img class="shot smooth" src="/img/made/dessau.webp" width="1280" height="720" loading="lazy" alt="Bauhaus Dessau wallpaper: a yellow triangle, red square and blue circle on warm cream paper">
+      <h3>Bauhaus Dessau</h3>
+      <p class="meta">light / 6 wallpapers</p>
+      <p>The light companion to Weimar: warm cream paper, ink type, and the same three primaries.
+      This site's default light theme.</p>
+      <pre class="cmd"><code>omarchy theme install https://github.com/elwoodradley/omarchy-bauhaus-dessau-theme</code></pre>
+      <p><button class="try needs-js" type="button" data-try-theme="dessau">Try it on this site</button>
+      <a href="https://github.com/elwoodradley/omarchy-bauhaus-dessau-theme">Bauhaus Dessau on GitHub</a></p>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p>No frameworks. No tracking. No ads.</p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.tiktok.com/@stonetoaddev">TikTok</a>
+      <a href="https://www.patreon.com/c/StoneToad">Patreon</a>
+      <a href="https://github.com/elwoodradley">GitHub</a>
+      <a href="mailto:hello@stonetoad.org">hello@stonetoad.org</a>
+    </nav>
+  </footer>
+</body>
+</html>
